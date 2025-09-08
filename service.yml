@@ -1,0 +1,42 @@
+# cluster IP
+apiVersion: v1 
+kind: Service 
+metadata:
+  name: retail-service
+  namespace: yashaswini
+spec:
+  selector: 
+    app: retail-app
+  ports:
+    - port: 80
+      targetPort: 80
+  type: ClusterIP
+
+#NODEPORT
+apiVersion: v1 
+kind: Service 
+metadata:
+  name: retail-service-NP
+  namespace: yashaswini
+spec:
+  selector: 
+    app: retail-app
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 31120
+  type: NodePort
+
+#LoadBalancer
+apiVersion: v1 
+kind: Service 
+metadata:
+  name: retail-service-lb
+  namespace: yashaswini
+spec:
+  selector: 
+    app: retail-app
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer

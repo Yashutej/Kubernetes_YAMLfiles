@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment 
+metadata: 
+  name: my-deployment
+  namespace: yashaswini
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: retail-app
+  template:
+    metadata: 
+      labels:
+        app: retail-app
+    spec:
+      containers:
+        - name: container1
+          image: yashukl2002/retail-app:v1
+          ports: 
+            - containerPort: 80
